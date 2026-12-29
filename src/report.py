@@ -205,7 +205,7 @@ def write_report(r, sources, path):
     body('先面向多人共用洗衣机且晚间用电较多的家庭试销。按三个价格随机展示购买页面，以实际付款户数除以看到该价格的家庭数。若磁贴相对手机能增加错峰次数，且扣除制造、渠道、配送和退货费用后仍有利润，再按实付订单追加生产。')
 
     new('参考文献与数据来源')
-    line('以下资料均于 2026 年 12 月 29 日访问。统计范围、获取方式及使用许可见随附来源清单。',10)
+    line('文献访问日期：2026 年 12 月 29 日',10)
     for item in sources:
         p=doc.add_paragraph()
         p.paragraph_format.line_spacing=Pt(12)
@@ -219,6 +219,4 @@ def write_report(r, sources, path):
         font(run,9)
         link.append(run._r)
         p._p.append(link)
-    line('电价接口按 A、C、H 区分别分页读取，范围为 2025-01-01 至 2026-11-30。逐日文件 data/daily.csv 按 LF 换行计算 SHA-256，指纹如下。',9)
-    line(r['daily_sha256'],9)
     doc.save(path)
