@@ -1,14 +1,14 @@
-编号,来源,网址,范围与获取方式,使用说明
-1,IEA 全球能源危机专题,https://www.iea.org/topics/2022-energy-crisis,2021至2022年国际能源事件；网页核查,版权保留；概述事件
-2,Google 消费者搜索趋势,https://business.google.com/uk/think/consumer-insights/finance-inflation-search-trends/,2022年英国非高峰用电搜索；网页核查,版权保留；仅记录趋势方向
-3,Google 欧洲能源搜索,https://blog.google/products-and-platforms/products/search/new-feature-europe-energy-crisis/,英国能源价格问题型搜索占比变化；网页核查,版权保留；事实摘录
-4,Octopus Energy 费率 API（伦敦 C）,https://api.octopus.energy/v1/products/AGILE-24-10-01/electricity-tariffs/E-1R-AGILE-24-10-01-C/standard-unit-rates/,2025-01至2026-11；GET分页；A及H分区同路径替换末尾区域码,公开读取；未确认原始报价再分发授权；提供采集代码和派生统计
-5,ONS 2021 人口普查 TS054,https://www.nomisweb.co.uk/output/census/2021/census2021-ts054.zip,2021英格兰与威尔士区域表；下载ZIP并抽取rgn.csv,Contains public sector information licensed under the Open Government Licence v3.0
-6,ONS 区域可支配收入,https://www.ons.gov.uk/economy/regionalaccounts/grossdisposablehouseholdincome/bulletins/regionalgrossdisposablehouseholdincomegdhi/1997to2023,2023伦敦人口与人均可支配收入；表1,OGL v3.0；摘录统计
-7,Ofgem 家庭灵活用能调查,https://www.ofgem.gov.uk/research/tracking-energy-consumers-use-low-carbon-and-flexible-products-and-services-2025,2025年大不列颠居民调查；网页摘要,署名引用公布的总体比例
-8,Agile Watcher 英区商店,https://apps.apple.com/gb/app/octopus-energy-agile-watcher/id1499880851,英区应用售价功能评分与公开评论；网页摘录,版权保留；仅记录事实与评论摘要
-9,Glow 商店,https://shop.glowmarkt.com/products/display-and-cad-combined-for-smart-meter-customers,英国显示器价格功能及商家展示的反馈；网页摘录,版权保留；仅记录事实与评论摘要
-10,Agile Pricing Planner,https://www.agilepricing.co.uk/products-and-features,免费版与订阅版功能和价格；网页摘录,版权保留；仅记录事实
-11,Rob Miles 电子纸原型,https://rob-miles.squarespace.com/journal/2023/9/17/playing-with-e-ink,2023电子纸读价原型；网页核查,版权保留；概述既有设计
-12,ONS 人口普查密度,https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationandhouseholdestimatesenglandandwales/census2021/,2021伦敦人口密度；网页摘录,OGL v3.0
-13,Ofgem 半小时结算讨论文件,https://www.ofgem.gov.uk/sites/default/files/2026-03/Energy-price-cap-technical-approach-to-MHHS.pdf,2026年3月；智能分时套餐背景,摘引政策背景
+﻿编号,来源,网址,范围与获取方式,使用说明,采集日期
+1,IEA 全球能源危机专题,https://www.iea.org/topics/2022-energy-crisis,2021至2022年国际能源事件；网页核查,版权保留；概述事件,2026-12-29
+2,Google 消费者搜索趋势,https://business.google.com/uk/think/consumer-insights/finance-inflation-search-trends/,2022年英国非高峰用电搜索；网页核查,版权保留；仅记录趋势方向,2026-12-29
+3,Google 欧洲能源搜索,https://blog.google/products-and-platforms/products/search/new-feature-europe-energy-crisis/,英国能源价格问题型搜索占比变化；网页核查,版权保留；事实摘录,2026-12-29
+4,Octopus Energy 费率 API（伦敦 C）,https://api.octopus.energy/v1/products/AGILE-24-10-01/electricity-tariffs/E-1R-AGILE-24-10-01-C/standard-unit-rates/,2025-01至2026-11；GET分页；A及H分区同路径替换末尾区域码,公开读取；未确认原始报价再分发授权；提供采集代码和派生统计,2026-12-29
+5,ONS 2021 人口普查 TS054,https://www.nomisweb.co.uk/output/census/2021/census2021-ts054.zip,2021英格兰与威尔士区域表；下载ZIP并抽取rgn.csv,Contains public sector information licensed under the Open Government Licence v3.0,2026-12-29
+6,ONS 区域可支配收入,https://www.ons.gov.uk/economy/regionalaccounts/grossdisposablehouseholdincome/bulletins/regionalgrossdisposablehouseholdincomegdhi/1997to2023,2023伦敦人口与人均可支配收入；表1,OGL v3.0；摘录统计,2026-12-29
+7,Ofgem 家庭灵活用能调查,https://www.ofgem.gov.uk/research/tracking-energy-consumers-use-low-carbon-and-flexible-products-and-services-2025,2025年大不列颠居民调查；网页摘要,署名引用公布的总体比例,2026-12-29
+8,Agile Watcher 英区商店,https://apps.apple.com/gb/app/octopus-energy-agile-watcher/id1499880851,英区应用售价功能评分与公开评论；网页摘录,版权保留；仅记录事实与评论摘要,2026-12-29
+9,Glow 商店,https://shop.glowmarkt.com/products/display-and-cad-combined-for-smart-meter-customers,英国显示器价格功能及商家展示的反馈；网页摘录,版权保留；仅记录事实与评论摘要,2026-12-29
+10,Agile Pricing Planner,https://www.agilepricing.co.uk/products-and-features,免费版与订阅版功能和价格；网页摘录,版权保留；仅记录事实,2026-12-29
+11,Rob Miles 电子纸原型,https://rob-miles.squarespace.com/journal/2023/9/17/playing-with-e-ink,2023电子纸读价原型；网页核查,版权保留；概述既有设计,2026-12-29
+12,ONS 人口普查密度,https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/populationandhouseholdestimatesenglandandwales/census2021/,2021伦敦人口密度；网页摘录,OGL v3.0,2026-12-29
+13,Ofgem 半小时结算讨论文件,https://www.ofgem.gov.uk/sites/default/files/2026-03/Energy-price-cap-technical-approach-to-MHHS.pdf,2026年3月；智能分时套餐背景,摘引政策背景,2026-12-29

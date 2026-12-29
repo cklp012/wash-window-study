@@ -146,7 +146,7 @@ def write_report(r, sources, path):
         ['Agile Watcher','0.99 英镑/次买断','查找连续低价时段，提供手机提醒。英区商店 326 条评分，均分 4.5/5。'],
         ['Glow 显示器','79.99 英镑','接入智能电表并显示实时用量。商家展示的用户反馈提到，完成连接后操作方便。'],
         ['Agile Pricing','基础版免费；订阅版 2.99 英镑/月','免费版通过邮件告知低价时段，订阅版可进一步安排电池充放电。']
-    ],'资料来源：英国应用商店及产品页面[8–10]，2026 年 12 月 29 日查阅。',[3.4,3.6,8.7])
+    ],'资料来源：英国应用商店及产品页面[8–10]。',[3.4,3.6,8.7])
     body('2023 年已有爱好者将 Agile 电价图表放到电子纸屏幕上[11]。对习惯看手机的人，0.99 英镑的应用已能提供洗衣所需的时段提醒。实体产品更适合几个人轮流使用一台洗衣机的家庭，共用一块屏幕可以少一次转告。')
     heading('4.2　磁贴的使用方式',2)
     body('用户首次设置邮编、在家时间和常用程序时长。磁贴每天读取公布的电价，在电子纸屏上写出开洗和结束时间。准备洗衣的人按下“已安排”，其他人经过洗衣机时就知道这项家务已有安排。屏幕保留报价日期，断网时标明上次更新时间。')
@@ -178,7 +178,6 @@ def write_report(r, sources, path):
         'Office for National Statistics. Population and Household Estimates, England and Wales: Census 2021.',
         'Ofgem. Energy Price Cap: Technical Approach to Market Wide Half-Hourly Settlement. 2026.'
     ]
-    line('网络资料查阅日期：2026 年 12 月 29 日。',10.5)
     for i,(item,title) in enumerate(zip(sources,titles),1):
         p=doc.add_paragraph()
         p.paragraph_format.left_indent=Cm(.9)

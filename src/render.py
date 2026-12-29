@@ -49,7 +49,7 @@ web = [
         '<p>按 2026 年 12 月的基准估算，每周有两次洗衣能改时间，一年约省 £6。一块磁贴卖 £15，大概要用两年半才能从电费里省回来。平时就习惯中午洗衣的家庭，用得更久才划算。</p>'
         + '<p>国内厂家可以先做一小批样品，请同一个社区的家庭试用。一组用手机提醒，一组用磁贴，连续四周记下实际开洗时间。试用结束后按标价接受订购，再用订单量和每套配送成本决定下一批做多少。</p>'),
     web_section(5, '资料来源',
-        '<p>电价来自 Octopus Energy，家庭与消费资料来自 ONS 和 Ofgem。数据核查时间为 2026 年 12 月 29 日。</p>'
+        '<p>电价来自 Octopus Energy，家庭与消费资料来自 ONS 和 Ofgem。</p>'
         + '<details><summary>查看 13 项资料与原始链接</summary>' + references + '</details>'),
 ]
 page=Path('src/layout.html').read_text('utf8').replace('{{chapters}}',''.join(web)).replace('{{model}}',json.dumps(R,ensure_ascii=False))
