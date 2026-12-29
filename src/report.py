@@ -1,4 +1,5 @@
 """Typeset the course report from the shared model outputs."""
+import csv
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH as Align
 from docx.oxml import OxmlElement
@@ -69,6 +70,17 @@ def write_report(r, sources, path):
         line(title, center=True, bold=True).paragraph_format.keep_with_next = True
         grid = doc.add_table(rows=0,cols=len(header))
         grid.autofit = False
+        # Define the outer rules on the whole table, so column joins stay closed.
+        borders = OxmlElement('w:tblBorders')
+        for side in ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']:
+            rule = OxmlElement('w:' + side)
+            visible = side in ('top', 'bottom')
+            rule.set(qn('w:val'), 'single' if visible else 'nil')
+            if visible:
+                rule.set(qn('w:sz'), '12')
+                rule.set(qn('w:color'), '000000')
+            borders.append(rule)
+        grid._tbl.tblPr.append(borders)
         for col,w in zip(grid.columns,widths):
             col.width = Cm(w)
         for j,row in enumerate([header]+rows):
@@ -79,13 +91,14 @@ def write_report(r, sources, path):
                 font(p.add_run(str(val)),10.5,bold=j==0)
                 p.paragraph_format.space_after = p.paragraph_format.space_before = Pt(3)
                 p.paragraph_format.line_spacing = 1.18
-                borders = OxmlElement('w:tcBorders')
-                for side in (['top','bottom'] if j==0 else ['bottom'] if j==len(rows) else []):
-                    rule = OxmlElement('w:'+side)
-                    rule.set(qn('w:val'),'single')
-                    rule.set(qn('w:sz'),'6' if j==0 and side=='bottom' else '10')
+                if j == 0:
+                    borders = OxmlElement('w:tcBorders')
+                    rule = OxmlElement('w:bottom')
+                    rule.set(qn('w:val'), 'single')
+                    rule.set(qn('w:sz'), '6')
+                    rule.set(qn('w:color'), '000000')
                     borders.append(rule)
-                cell._tc.get_or_add_tcPr().append(borders)
+                    cell._tc.get_or_add_tcPr().append(borders)
         line(note,9)
 
     line('英国动态电价下家用洗衣时段提示器的市场需求分析',18,True,True,'黑体')
@@ -101,7 +114,11 @@ def write_report(r, sources, path):
     new('2　目标市场和消费群体')
     heading('2.1　三个供电区的比较',2)
     body('样本包括东部（A）、伦敦（C）和南部（H）三个供电区。先比较各区居民调整一次洗衣所能节省的电费，再考虑社区试销招募和配送的便利程度。')
-    rows=[[{'A':'东部','C':'伦敦','H':'南部'}[k],*[f'{v[x]:.2f}' for x in ['evening_p','best_p','gap_p','gain']]] for k,v in r['areas'].items()]
+    names = {'A':'东部','C':'伦敦','H':'南部'}
+    with open('data/regions.csv', encoding='utf-8-sig', newline='') as region_file:
+        rows = [[names[v['area']], *[f'{float(v[x]):.2f}' for x in
+                 ('evening_p', 'best_p', 'gap_p', 'gain')]]
+                for v in csv.DictReader(region_file)]
     table('表 1　三地洗衣成本与调整收益（便士/次）',['供电区','18 时开洗','最低成本','晚间组节省','两组平均节省'],rows,'资料来源：Octopus Energy[4]，按日计算后取均值。两组分别在 12 时和 18 时开机，权重各为 50%。',[2.5,3.0,3.0,3.4,3.8])
     body('东部的两组平均节省额最高，伦敦最低，两地每次相差约 0.33 便士。伦敦每平方公里有 5,598 名居民，英格兰和威尔士人口最密的 20 个地方行政区均位于伦敦[12]。考虑到首轮需要在同一社区跟踪使用情况，选择伦敦 C 区，按家庭邮编核对适用费率。')
     heading('2.2　家庭规模与用电习惯',2)
