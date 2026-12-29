@@ -13,3 +13,4 @@
 |报告|“正文采用宋体小四，标题层级清晰。”|生成可编辑三线表报告并用 Word 导出 PDF|src/render.py、report/|
 |核验|“网页是否可以正常访问和交互”“PDF是否控制在10页以内”|检查页数和文字提取，测试网页预设和数值变化|report/、index.html|
 |网页改版|“调用ego啥的 看看别人的类似怎么设计的 然后重新修改”|用 Ego 对照 Our World in Data 的能源专题和 Agile Portal，把伦敦逐日最低成本时段做成交互日历，并重新编排试算与研究正文。|index.html、src/layout.html、src/site.js、src/site.css|
+|网页再修改|“无论是标题 还是设计啥的 你能不能调用ego多看看几个网页 国内也好国外也好”|对照国家统计局、澎湃财经、英国国家统计局和 Datawrapper 的页面；改为单栏研究短文，首图并排对比两类家庭的节省额。|index.html、src/site.css、src/layout.html|

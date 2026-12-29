@@ -2,32 +2,36 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>一桶衣服，几点开洗？｜英国电价观察</title>
+<title>伦敦家庭洗衣电费与时段提示器需求分析</title>
 <link rel="stylesheet" href="src/site.css">
 </head><body>
-<header class="mast"><a href="#top" class="brand"><i aria-hidden="true"></i>英国电价观察</a><div><a href="#lab">需求试算</a><a href="report/洗衣时段与出海需求.pdf">完整报告 ↗</a></div></header>
 <main id="top">
-<div class="spread">
-<article class="intro"><p class="dateline">伦敦 · 家庭能源研究</p><h1>一桶衣服，<br>几点开洗？</h1>
-<p class="standfirst">把原本傍晚六点洗的一桶衣服挪到当天便宜的两小时，伦敦家庭平均省下 <b id="evening"></b> 便士。原本就在中午洗的人，只能再省 <b id="noon"></b> 便士。</p>
-<p class="question">这笔差额，值得买一块洗衣时段提示磁贴吗？</p>
-<a class="read" href="#s0">阅读研究 ↓</a><p class="credit">大数据分析课程项目一<br>2026 年 12 月 29 日</p></article>
-<figure class="calendar"><figcaption><div><small>伦敦 C 区 · 历史报价</small><h2>每天的开洗时刻</h2></div><select id="calmonth" aria-label="查看历史月份"></select></figcaption>
+<header class="article-head">
+<div class="course">大数据分析课程项目一 <a href="report/洗衣时段与出海需求.pdf">下载报告（PDF）</a></div>
+<h1>伦敦家庭洗衣电费与时段提示器需求分析</h1>
+<p class="meta">2026 年 12 月 29 日</p>
+</header>
+<p class="opening">英国 Octopus Energy 的 Agile 套餐每半小时换一次电价。我们取了三个供电区近两年的报价，算了一下，如果家里有一块磁贴提醒大家什么时候开洗衣机，一年能省多少钱。</p>
+<p>在伦敦，原本习惯傍晚六点洗衣的家庭，改到当天最便宜的时段，平均每次能省 <b id="evening"></b> 便士。原本中午洗的家庭，平均只省 <b id="noon"></b> 便士。两家用的是同一套电价，差别在于平时几点开机。</p>
+<figure class="comparison"><figcaption>调整开洗时间后，每次可少付的电费</figcaption>
+<div class="axis-unit">单位：便士</div>
+<div class="bar-row"><span>平时 18:00 开洗</span><div><i id="bar-evening"></i><b id="value-evening"></b></div></div>
+<div class="bar-row"><span>平时 12:00 开洗</span><div><i id="bar-noon"></i><b id="value-noon"></b></div></div>
+<small>伦敦 C 区，2025 年 1 月至 2026 年 11 月，共 699 天。每次洗衣按两小时、0.6 度电计算。</small></figure>
+<details class="archive"><summary>查看伦敦逐日洗衣时段和电费差额</summary><figure class="calendar"><figcaption><div><small>伦敦 C 区 · 历史报价</small><h2>各日最低成本开洗时间</h2></div><select id="calmonth" aria-label="查看历史月份"></select></figcaption>
 <div class="weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
 <div id="days" class="days"></div>
 <div class="key"><span>比 18:00 开洗省多少</span><span><i class="tone0"></i>＜5</span><span><i class="tone1"></i>5–10</span><span><i class="tone2"></i>≥10 便士</span></div>
 <div id="daily" aria-live="polite"></div>
-<small>点选日期查看当日结果。按两小时、0.6 kWh 计算。数据源为 Octopus Energy。</small></figure>
-</div>
-<div class="reading"><aside><nav aria-label="研究目录"><b>研究目录</b><a href="#s0">事件背景</a><a href="#s1">市场与家庭</a><a href="#s2">历史报价与回测</a><a href="#s3">竞品与产品设计</a><a href="#lab">试算一笔账</a><a href="#s4">试销决策</a><a href="#s5">数据来源</a></nav></aside>
-<div class="story"><!--CHAPTERS--></div></div>
-<template id="lab-template"><section id="lab" class="lab"><h2>试算一笔账</h2><p>同一款磁贴，换个定价或使用频率，能卖出多少套？以下按每月触达一万户合格家庭估算。</p>
+<small>点选日期查看当日结果。按两小时、0.6 kWh 计算。数据源为 Octopus Energy。</small></figure></details>
+<div class="story"><!--CHAPTERS--></div>
+<template id="lab-template"><section id="lab" class="lab"><h2>定价与销量估算</h2><p>假设一个月内，有一万户符合条件的家庭看到商品。可以调整售价和使用次数，比较三种情况下的销量。</p>
 <div class="tools"><div class="controls"><label>预测月份 <select id="month"></select></label><div id="presets" aria-label="情景预设"></div>
 <label>磁贴售价 <output id="pv"></output><input id="price" type="range" min="5" max="35" value="15"></label>
 <label>购买意向上限 <output id="rv"></output><input id="rate" type="range" min=".5" max="5" step=".5" value="2"></label>
 <label>每周可挪动的洗衣次数 <output id="wv"></output><input id="week" type="range" min="1" max="7" value="2"></label></div>
-<div class="receipt" aria-live="polite"><b>单月试销估算</b><dl><dt>预计每次节省</dt><dd id="gain"></dd><dt>每户年化节省</dt><dd id="saving"></dd></dl><small>预期销量</small><strong id="units"></strong></div></div></section></template></main>
-<footer>英国电价观察　·　大数据分析课程项目　　<a href="#top">回到开头 ↑</a></footer>
+<div class="receipt" aria-live="polite"><b>估算结果</b><dl><dt>预计每次节省</dt><dd id="gain"></dd><dt>每户年化节省</dt><dd id="saving"></dd></dl><small>预期销量</small><strong id="units"></strong></div></div></section></template></main>
+<footer><a href="#top">返回页首</a></footer>
 <script type="application/json" id="model-data">/*MODEL*/</script>
 <script type="application/json" id="calendar-data">/*DAYS*/</script>
 <script src="src/site.js"></script></body></html>

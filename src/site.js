@@ -5,6 +5,10 @@ const clock = hour => String(Math.floor(hour)).padStart(2, '0') + (hour % 1 ? ':
 
 byId('evening').textContent = model.evening.toFixed(2);
 byId('noon').textContent = model.noon.toFixed(2);
+for (const habit of ['evening', 'noon']) {
+  byId('bar-' + habit).style.width = (100 * model[habit] / Math.max(model.evening, model.noon)) + '%';
+  byId('value-' + habit).textContent = model[habit].toFixed(2);
+}
 const byMonth = new Map();
 for (const row of dailyRows) {
   const month = row[0].slice(0, 7);
@@ -82,14 +86,3 @@ for (const [name, price, rate, weekly] of model.sc) {
 byId('lab').addEventListener('input', calculate);
 calculate();
 
-const navLinks = document.querySelectorAll('.reading nav a');
-const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (!entry.isIntersecting) continue;
-    for (const link of navLinks) {
-      if (link.hash === '#' + entry.target.id) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-}, {rootMargin:'0px 0px -55% 0px'});
-document.querySelectorAll('.story section').forEach(section => observer.observe(section));
