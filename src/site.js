@@ -30,7 +30,7 @@ function renderCalendar() {
     button.setAttribute('aria-pressed', 'true');
     const [date, hour, gap] = row;
     byId('daily').innerHTML = date.slice(5).replace('-', '/') + '　<b>' + clock(hour) +
-      '–' + clock(hour + 2) + '</b> 开洗至结束，比傍晚省 <b>' + gap.toFixed(2) + '</b> 便士。';
+      '–' + clock(hour + 2) + '</b> 洗衣，比 18:00 开洗省 <b>' + gap.toFixed(2) + '</b> 便士。';
   }
   for (const row of rows) {
     const [date, hour, gap] = row;

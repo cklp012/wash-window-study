@@ -11,26 +11,26 @@
 <h1>伦敦家庭洗衣电费与时段提示器需求分析</h1>
 <p class="meta">2026 年 12 月 29 日</p>
 </header>
-<p class="opening">英国 Octopus Energy 的 Agile 套餐每半小时换一次电价。我们取了三个供电区近两年的报价，算了一下，如果家里有一块磁贴提醒大家什么时候开洗衣机，一年能省多少钱。</p>
-<p>在伦敦，原本习惯傍晚六点洗衣的家庭，改到当天最便宜的时段，平均每次能省 <b id="evening"></b> 便士。原本中午洗的家庭，平均只省 <b id="noon"></b> 便士。两家用的是同一套电价，差别在于平时几点开机。</p>
+<p class="opening">在英国，用 Octopus Energy 的 Agile 套餐，电价每半小时变一次。我们拿三个供电区的报价算了一桶衣服的电费，再看一块提醒家人挑时间洗衣的磁贴，卖 £15 是否划算。</p>
+<p>在伦敦，原本习惯傍晚六点洗衣的家庭，改到当天最便宜的时段，平均每次能省 <b id="evening"></b> 便士。原本中午洗的家庭，平均只省 <b id="noon"></b> 便士。</p>
 <figure class="comparison"><figcaption>调整开洗时间后，每次可少付的电费</figcaption>
 <div class="axis-unit">单位：便士</div>
 <div class="bar-row"><span>平时 18:00 开洗</span><div><i id="bar-evening"></i><b id="value-evening"></b></div></div>
 <div class="bar-row"><span>平时 12:00 开洗</span><div><i id="bar-noon"></i><b id="value-noon"></b></div></div>
 <small>伦敦 C 区，2025 年 1 月至 2026 年 11 月，共 699 天。每次洗衣按两小时、0.6 度电计算。</small></figure>
-<details class="archive"><summary>查看伦敦逐日洗衣时段和电费差额</summary><figure class="calendar"><figcaption><div><small>伦敦 C 区 · 历史报价</small><h2>各日最低成本开洗时间</h2></div><select id="calmonth" aria-label="查看历史月份"></select></figcaption>
+<details class="archive"><summary>查看伦敦逐日洗衣时段和电费差额</summary><figure class="calendar"><figcaption><div><small>伦敦 C 区 · 历史报价</small><h2>每天几点开洗最便宜</h2></div><select id="calmonth" aria-label="查看历史月份"></select></figcaption>
 <div class="weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
 <div id="days" class="days"></div>
 <div class="key"><span>比 18:00 开洗省多少</span><span><i class="tone0"></i>＜5</span><span><i class="tone1"></i>5–10</span><span><i class="tone2"></i>≥10 便士</span></div>
 <div id="daily" aria-live="polite"></div>
-<small>点选日期查看当日结果。按两小时、0.6 kWh 计算。数据源为 Octopus Energy。</small></figure></details>
+<small>点日期可查看这两小时的起止时间，以及比傍晚洗省下的电费。</small></figure></details>
 <div class="story"><!--CHAPTERS--></div>
-<template id="lab-template"><section id="lab" class="lab"><h2>定价与销量估算</h2><p>假设一个月内，有一万户符合条件的家庭看到商品。可以调整售价和使用次数，比较三种情况下的销量。</p>
+<template id="lab-template"><section id="lab" class="lab"><h2>定价与销量估算</h2><p>按每月有一万户目标家庭看到商品来算。调低磁贴售价，或增加每周能改时间的洗衣次数，看看一个月能卖出多少套。</p>
 <div class="tools"><div class="controls"><label>预测月份 <select id="month"></select></label><div id="presets" aria-label="情景预设"></div>
 <label>磁贴售价 <output id="pv"></output><input id="price" type="range" min="5" max="35" value="15"></label>
 <label>购买意向上限 <output id="rv"></output><input id="rate" type="range" min=".5" max="5" step=".5" value="2"></label>
 <label>每周可挪动的洗衣次数 <output id="wv"></output><input id="week" type="range" min="1" max="7" value="2"></label></div>
-<div class="receipt" aria-live="polite"><b>估算结果</b><dl><dt>预计每次节省</dt><dd id="gain"></dd><dt>每户年化节省</dt><dd id="saving"></dd></dl><small>预期销量</small><strong id="units"></strong></div></div></section></template></main>
+<div class="receipt" aria-live="polite"><b>估算结果</b><dl><dt>每次洗衣预计省下</dt><dd id="gain"></dd><dt>每户一年省下</dt><dd id="saving"></dd></dl><small>预期销量</small><strong id="units"></strong></div></div></section></template></main>
 <footer><a href="#top">返回页首</a></footer>
 <script type="application/json" id="model-data">/*MODEL*/</script>
 <script type="application/json" id="calendar-data">/*DAYS*/</script>

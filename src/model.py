@@ -27,7 +27,7 @@ sc=[]
 for name,p,r,k in [('保守',19,1,1),('基准',15,2,2),('积极',12,3,3)]:
     sc.append([name,p,r,k,*sales(forecast,p,10000,r,k)])
 pd.DataFrame(sc,columns=['情景','价格英镑','意向上限%','每周可移次数','年节省英镑','每月套数']).to_csv('data/scenarios.csv',index=False,encoding='utf-8-sig')
-plt.rcParams['font.sans-serif']=['Microsoft YaHei','DejaVu Sans']
+plt.rcParams['font.sans-serif']=['SimHei','Microsoft YaHei','DejaVu Sans']
 fig,ax=plt.subplots(figsize=(8.1,2.8))
 x=list(range(len(m)))
 ax.plot(x,m.gain,color='#00736d',marker='o',ms=3,label='实现的平均节省')
