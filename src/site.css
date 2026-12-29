@@ -5,8 +5,6 @@ main > p, .story section > p { font-size: 17px; line-height: 30px }
 main > p b { font-weight: 400 }
 main, footer { width: min(720px, 90%); margin: 0 auto }
 a { color: #24578a; text-underline-offset: 3px }
-.course { padding: 20px 0 12px; border-bottom: 1px solid #a9afb3; color: #555; font-size: 14px }
-.course a { float: right }
 h1 { font: 600 28px/40px var(--site-font); text-align: center; margin: 35px 0 9px; text-wrap: balance }
 .meta, small, .axis-unit { color: #60656a; font-size: 13px }
 .meta { margin: 0 0 29px; text-align: center }
@@ -30,4 +28,4 @@ select, button, input { font:inherit }select,button { font-size:14px;color:#222;
 .key {display:flex;gap:8px;flex-wrap:wrap;font-size:12px;margin:6px 0}.key i{width:10px;height:10px;display:inline-block;margin-right:3px}#daily{font-size:14px}
 .scroll {overflow-x:auto}table {border-collapse:collapse;width:100%;font-size:15px}td,th {padding:7px 10px;border-bottom:1px solid #ddd;text-align:left}th {background:#fff;border-block:1px solid #999}
 img {width:100%;display:block}.source {display:block;font-size:14px}.tools {display:grid;grid-template-columns:1.25fr 1fr;gap:28px;border-block:1px solid #c3c9ce;padding:12px 0}.controls label {display:block;margin:6px 0;font-size:14px}.controls output,.controls select {float:right}.controls input {width:100%;accent-color:#49759b}#presets{display:flex;gap:5px;margin:12px 0}#presets button[aria-pressed=true]{background:#365f81;color:white}.receipt{padding:4px 16px;border-left:1px solid #ddd}.receipt dl{display:grid;grid-template-columns:1fr auto;font-size:14px}.receipt dd{margin:0}.receipt strong{font-size:26px}.receipt small{border-top:1px solid #ddd;padding-top:8px}footer{border-top:1px solid #ccc;margin-top:36px;padding:12px 0 30px;text-align:right;font-size:14px}
-@media(max-width:550px){.tools{grid-template-columns:1fr;gap:5px}.receipt{border-left:0;background:#fff;padding:10px 0}.bar-row{grid-template-columns:112px 1fr}.calendar figcaption{align-items:end}.calendar h2{font-size:15px}.course{font-size:12px}h1{font-size:23px;line-height:34px;margin:24px 0 8px}main > p,.story section > p{font-size:16px;line-height:29px}td,th{padding:6px;font-size:13px}}
+@media(max-width:550px){.tools{grid-template-columns:1fr;gap:5px}.receipt{border-left:0;background:#fff;padding:10px 0}.bar-row{grid-template-columns:112px 1fr}.calendar figcaption{align-items:end}.calendar h2{font-size:15px}h1{font-size:23px;line-height:34px;margin:24px 0 8px}main > p,.story section > p{font-size:16px;line-height:29px}td,th{padding:6px;font-size:13px}}
