@@ -67,36 +67,28 @@ normal.paragraph_format.space_after=Pt(6);normal.paragraph_format.line_spacing=1
 def addlink(par,title,url):
     link=OxmlElement('w:hyperlink');link.set(qn('r:id'),doc.part.relate_to(url,RT.HYPERLINK,is_external=True))
     run=par.add_run(title);run.font.color.rgb=RGBColor.from_string('126D66');link.append(run._r);par._p.append(link)
-web=[]
 for i,(title,lead,blocks) in enumerate(S):
     if i:doc.add_page_break()
     doc.add_heading(title,1);doc.add_paragraph(lead)
-    web.append(f'<section id="s{i}"><h2>{title}</h2><p class="lead">{lead}</p>')
     for kind,t in blocks:
-        if kind=='p':doc.add_paragraph(t);web.append('<p>'+t+'</p>')
-        elif kind=='h':doc.add_heading(t,2);web.append('<h3>'+t+'</h3>')
+        if kind=='p':doc.add_paragraph(t)
+        elif kind=='h':doc.add_heading(t,2)
         elif kind=='fig':
             doc.add_picture('figures/history.png',width=Cm(16));doc.add_paragraph(t)
-            web.append('<img alt="伦敦月度实测节省与预测曲线" src="figures/history.png"><small>'+t+'</small>')
         elif kind=='link':
-            addlink(doc.add_paragraph(),*t);web.append(f'<a class="source" href="{t[1]}">{t[0]} ↗</a>')
+            addlink(doc.add_paragraph(),*t)
         else:
             grid=doc.add_table(rows=len(t),cols=len(t[0]))
             bord=OxmlElement('w:tblBorders')
             for side in ['top','bottom']:
                 edge=OxmlElement('w:'+side);edge.set(qn('w:val'),'single');bord.append(edge)
             grid._tbl.tblPr.append(bord)
-            web.append('<div class="scroll"><table>')
             for j,row in enumerate(t):
-                web.append('<tr>')
                 for k,val in enumerate(row):
                     cell=grid.cell(j,k);cell.text=str(val)
                     if j==0:
                         b=OxmlElement('w:tcBorders');line=OxmlElement('w:bottom');line.set(qn('w:val'),'single');b.append(line);cell._tc.get_or_add_tcPr().append(b)
-                    tag='td' if j else 'th';web.append(f'<{tag}>{val}</{tag}>')
-                web.append('</tr>')
-            web.append('</table></div>')
-    web.append('</section>')
+                    tag='td' if j else 'th'
 import sys
 if '--web-only' not in sys.argv:
     doc.save('report/洗衣时段与出海需求.docx')
@@ -104,5 +96,43 @@ with open('data/daily.csv', encoding='utf-8-sig', newline='') as source:
     days = [[r['day'], float(r['best_hour']), float(r['gap_p'])]
             for r in csv.DictReader(source) if r['area'] == 'C']
 
+# The web edition is a short presentation; the full argument stays in the report.
+def web_section(index, title, body):
+    return f'<section id="s{index}"><h2>{title}</h2>{body}</section>'
+
+def web_table(rows):
+    result = []
+    for index, row in enumerate(rows):
+        tag = 'th' if index == 0 else 'td'
+        result.append('<tr>' + ''.join(f'<{tag}>{html.escape(str(value))}</{tag}>' for value in row) + '</tr>')
+    return '<div class="scroll"><table>' + ''.join(result) + '</table></div>'
+
+regions = [[key, f"{value['evening_p']:.2f}", f"{value['best_p']:.2f}"]
+           for key, value in R['areas'].items()]
+references = ''.join(f'<a class="source" href="{item["网址"]}">{item["编号"]}　{item["来源"]} ↗</a>'
+                     for item in sources)
+web = [
+    web_section(0, '为什么研究洗衣时间？',
+        '<p>2022 年能源危机期间，英国有关“什么时候用电便宜”的搜索增多。[1–3] 使用动态电价的家庭每半小时面对一个新价格。我们想知道，把便宜的洗衣时间写在一块磁贴上，哪些家庭用得上？</p>'),
+    web_section(1, '先从哪些家庭做起？',
+        '<p>三个电价区都能通过调整洗衣时间省钱。伦敦人口密集，方便在一个社区招募试用者，因此选择伦敦 C 区作为首站。[4、12]</p>'
+        + web_table([['电价区','18:00 开洗','当天最低成本']] + regions)
+        + '<small>A 为东部，C 为伦敦，H 为南部。单位为便士/次，取 699 天平均。</small>'
+        + '<p>伦敦约有 342 万户家庭。[5] 英国调查中，54% 的洗衣机家庭已经或愿意把至少四分之一的洗衣挪到非高峰。[7] 第一批试用者可从惯常傍晚洗衣、白天又有人在家的动态电价用户中招募。</p>'),
+    web_section(2, '这笔电费怎么算？',
+        '<p>假设一桶衣服洗两小时、耗电 0.6 度。每天从早八点到晚十点，逐一比较 25 个可选时段。用原来的电费减去最低电费，就得到首屏日历里的节省额。[4]</p>'
+        + '<img src="figures/history.png" alt="伦敦每月平均单次节省与事前预测对照"><small>伦敦，每次洗衣可省的便士数。假设一半家庭原本中午洗，另一半原本傍晚洗。数据来自 Octopus Energy。</small>'
+        + '<p>用上月平均节省预测下月，2026 年 1–11 月的平均误差为 1.37 便士/次；改用前三月平均值，误差为 1.18 便士/次。家庭一周能移动几次洗衣，还要靠试用观察。</p>'),
+    web_section(3, '已有工具能做什么？',
+        web_table([['替代品','英国价格','主要用途'],['Agile Watcher','£0.99 买断','手机提醒低价时段 [8]'],
+                   ['Glow 显示器','£79.99','查看家庭实时用量 [9]'],['Agile Pricing','基础版免费','邮件通知便宜时段 [10]']])
+        + '<p>我们的设想是一块放在洗衣机旁的电子纸磁贴，显示“几点开洗、几点结束”。谁安排了洗衣，就按一下“已安排”，其他家人路过也能看到。试用时重点观察，共享提示能否比手机提醒多挪动几次洗衣。</p>'),
+    web_section(4, '值得批量生产吗？',
+        '<p>基准情景里，每周挪动两次洗衣，一年约省 £6。花 £15 买磁贴，大约两年半回本。对本来就习惯中午洗衣的人，吸引力更小。</p>'
+        + '<p>建议中国供应商先做小批样品，在同一社区分别试用手机提醒和磁贴。记录开洗时间，再问家庭愿不愿意按标价购买。拿到实际订单并核算配送成本后，再决定是否增加产量。</p>'),
+    web_section(5, '数据从哪里来？',
+        '<p>电价来自 Octopus Energy，家庭与消费资料来自 ONS 和 Ofgem。数据核查时间为 2026 年 12 月 29 日。</p>'
+        + '<details><summary>查看 13 项资料与原始链接</summary>' + references + '</details>'),
+]
 page=Path('src/layout.html').read_text('utf8').replace('<!--CHAPTERS-->',''.join(web)).replace('/*MODEL*/',json.dumps(R,ensure_ascii=False))
 Path('index.html').write_text(page.replace('/*DAYS*/',json.dumps(days)),encoding='utf8')
