@@ -1,4 +1,33 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>洗衣时间表 · 英国家庭用电研究</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:#18322e;font:16px/1.8 "Microsoft YaHei",sans-serif}main,header,nav{max-width:1030px;margin:auto;padding:20px 5%}header{padding-top:55px;padding-bottom:34px}h1{font-size:clamp(38px,6vw,74px);letter-spacing:-.07em;line-height:1.15;margin:14px 0}h1 span{color:#117969}nav{display:flex;gap:20px;flex-wrap:wrap;border-block:1px solid #bbc7ba}a{color:#11685a;text-underline-offset:4px}section{margin:32px 0;padding-bottom:28px;border-bottom:1px solid #c9d0c6}h2{line-height:1.45;font-size:27px;margin:8px 0}h3{margin-bottom:0}.lead,small{color:#51645a}img{width:100%;height:auto}.source{display:block}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92em}th,td{text-align:left;border-bottom:1px solid #c9d0c6;padding:9px}th{background:#e2e8dc}.panel{background:#173e39;color:#f2f5e8;padding:clamp(18px,4vw,40px);border-radius:15px}.panel label{display:block}.inputs,.metrics{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}input{width:100%;accent-color:#bfe28f}select{padding:6px;border-radius:4px}.metrics strong{display:block;color:#d1ec9e;font-size:32px}.panel svg{width:100%;height:90px}.panel p{margin:7px 0}.inputs{margin:18px 0}button{cursor:pointer;padding:7px 12px;border:1px solid #a8beb4;background:transparent;color:inherit;margin:4px;border-radius:5px}button:hover{background:#37605a}small{display:block}
-</style><header><small>大数据分析　 /　英国电力零售市场</small><h1>一桶衣服，<br><span>几点开洗？</span></h1><p>用三个电价区的十万条报价，估算一块洗衣提示磁贴的购买理由。</p></header><nav><a href="#lab">试算台</a><a href="#s1">目标家庭</a><a href="#s2">数据与回测</a><a href="#s3">产品与竞品</a><a href="#s4">进入决策</a><a href="#s5">资料</a></nav><main><section class="panel" id="lab"><h2>家庭收益与销量试算</h2><p>以伦敦每月触达 10,000 户合格家庭为条件；拖动参数查看单月试销结果。</p><label>预测月份 <select id="month"></select></label><svg id="plot" viewBox="0 0 480 80" role="img" aria-label="滚动预测的每次节省，圆点表示所选月份"></svg><div id="presets"></div><div class="inputs"><label>售价 £<output id="pv"></output><input id="price" type="range" min="5" max="35" value="15"></label><label>意向上限 <output id="rv"></output>%<input id="rate" type="range" min=".5" max="5" step=".5" value="2"></label><label>每周可挪 <output id="wv"></output> 次<input id="week" type="range" min="1" max="7" value="2"></label></div><div class="metrics" aria-live="polite"><div>每次预计省<strong id="gain"></strong></div><div>每户年化节省<strong id="saving"></strong></div><div>条件销量 / 月<strong id="units"></strong></div></div></section><!--CHAPTERS--></main>
-<script>const model=/*MODEL*/;const el=id=>document.getElementById(id);const ms=[...model.months,'2026-12'], gs=[...model.fitted,model.f];ms.forEach((v,i)=>{if(gs[i]!==null)el('month').add(new Option(v,i))});el('month').value=ms.length-1;function draw(){const i=+el('month').value,g=gs[i],p=+el('price').value,r=+el('rate').value,w=+el('week').value,b=g*w*52/100;for(const [id,v] of Object.entries({pv:p,rv:r,wv:w,gain:g.toFixed(2)+' p',saving:'£'+b.toFixed(2),units:Math.round(100*r*Math.min(1,Math.max(0,b/p)))+' 套'}))el(id).textContent=v;const x=j=>8+j*20,y=v=>75-v*6;el('plot').innerHTML='<polyline fill="none" stroke="#a9d9ba" stroke-width="2" points="'+gs.map((v,j)=>v===null?'':x(j)+','+y(v)).join(' ')+'"/><circle fill="#fff" r="4" cx="'+x(i)+'" cy="'+y(g)+'"><title>'+ms[i]+' · '+g.toFixed(2)+' 便士/次</title></circle>'}model.sc.forEach(([n,p,r,w])=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>{el('price').value=p;el('rate').value=r;el('week').value=w;draw()};el('presets').append(b)});document.querySelectorAll('input,select').forEach(a=>a.oninput=draw);draw()</script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一桶衣服，几点开洗？｜英国电价观察</title>
+<link rel="stylesheet" href="src/site.css">
+</head><body>
+<header class="mast"><a href="#top" class="brand"><i aria-hidden="true"></i>英国电价观察</a><div><a href="#lab">需求试算</a><a href="report/洗衣时段与出海需求.pdf">完整报告 ↗</a></div></header>
+<main id="top">
+<div class="spread">
+<article class="intro"><p class="dateline">伦敦 · 家庭能源研究</p><h1>一桶衣服，<br>几点开洗？</h1>
+<p class="standfirst">把原本傍晚六点洗的一桶衣服挪到当天便宜的两小时，伦敦家庭平均省下 <b id="evening"></b> 便士。原本就在中午洗的人，只能再省 <b id="noon"></b> 便士。</p>
+<p class="question">这笔差额，值得买一块洗衣时段提示磁贴吗？</p>
+<a class="read" href="#s0">阅读研究 ↓</a><p class="credit">大数据分析课程项目一<br>2026 年 12 月 29 日</p></article>
+<figure class="calendar"><figcaption><div><small>伦敦 C 区 · 历史报价</small><h2>每天的开洗时刻</h2></div><select id="calmonth" aria-label="查看历史月份"></select></figcaption>
+<div class="weekdays" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+<div id="days" class="days"></div>
+<div class="key"><span>比 18:00 开洗省多少</span><span><i class="tone0"></i>＜5</span><span><i class="tone1"></i>5–10</span><span><i class="tone2"></i>≥10 便士</span></div>
+<div id="daily" aria-live="polite"></div>
+<small>点选日期查看当日结果。按两小时、0.6 kWh 计算。数据源为 Octopus Energy。</small></figure>
+</div>
+<div class="reading"><aside><nav aria-label="研究目录"><b>研究目录</b><a href="#s0">事件背景</a><a href="#s1">市场与家庭</a><a href="#s2">历史报价与回测</a><a href="#s3">竞品与产品设计</a><a href="#lab">试算一笔账</a><a href="#s4">试销决策</a><a href="#s5">数据来源</a></nav></aside>
+<div class="story"><!--CHAPTERS--></div></div>
+<template id="lab-template"><section id="lab" class="lab"><h2>试算一笔账</h2><p>同一款磁贴，换个定价或使用频率，能卖出多少套？以下按每月触达一万户合格家庭估算。</p>
+<div class="tools"><div class="controls"><label>预测月份 <select id="month"></select></label><div id="presets" aria-label="情景预设"></div>
+<label>磁贴售价 <output id="pv"></output><input id="price" type="range" min="5" max="35" value="15"></label>
+<label>购买意向上限 <output id="rv"></output><input id="rate" type="range" min=".5" max="5" step=".5" value="2"></label>
+<label>每周可挪动的洗衣次数 <output id="wv"></output><input id="week" type="range" min="1" max="7" value="2"></label></div>
+<div class="receipt" aria-live="polite"><b>单月试销估算</b><dl><dt>预计每次节省</dt><dd id="gain"></dd><dt>每户年化节省</dt><dd id="saving"></dd></dl><small>预期销量</small><strong id="units"></strong></div></div></section></template></main>
+<footer>英国电价观察　·　大数据分析课程项目　　<a href="#top">回到开头 ↑</a></footer>
+<script type="application/json" id="model-data">/*MODEL*/</script>
+<script type="application/json" id="calendar-data">/*DAYS*/</script>
+<script src="src/site.js"></script></body></html>

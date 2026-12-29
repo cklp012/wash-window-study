@@ -12,3 +12,4 @@
 |网页|“设置可调整的价格、市场渗透率或其他适用参数”|完成按月份、售价、意向上限和洗衣次数更新的试算台|index.html、src/layout.html|
 |报告|“正文采用宋体小四，标题层级清晰。”|生成可编辑三线表报告并用 Word 导出 PDF|src/render.py、report/|
 |核验|“网页是否可以正常访问和交互”“PDF是否控制在10页以内”|检查页数和文字提取，测试网页预设和数值变化|report/、index.html|
+|网页改版|“调用ego啥的 看看别人的类似怎么设计的 然后重新修改”|用 Ego 对照 Our World in Data 的能源专题和 Agile Portal，把伦敦逐日最低成本时段做成交互日历，并重新编排试算与研究正文。|index.html、src/layout.html、src/site.js、src/site.css|

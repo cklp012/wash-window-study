@@ -97,6 +97,12 @@ for i,(title,lead,blocks) in enumerate(S):
                 web.append('</tr>')
             web.append('</table></div>')
     web.append('</section>')
-doc.save('report/洗衣时段与出海需求.docx')
+import sys
+if '--web-only' not in sys.argv:
+    doc.save('report/洗衣时段与出海需求.docx')
+with open('data/daily.csv', encoding='utf-8-sig', newline='') as source:
+    days = [[r['day'], float(r['best_hour']), float(r['gap_p'])]
+            for r in csv.DictReader(source) if r['area'] == 'C']
+
 page=Path('src/layout.html').read_text('utf8').replace('<!--CHAPTERS-->',''.join(web)).replace('/*MODEL*/',json.dumps(R,ensure_ascii=False))
-Path('index.html').write_text(page,encoding='utf8')
+Path('index.html').write_text(page.replace('/*DAYS*/',json.dumps(days)),encoding='utf8')
