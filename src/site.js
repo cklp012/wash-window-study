@@ -49,8 +49,8 @@ monthPicker.onchange = renderCalendar;
 renderCalendar();
 
 byId('s4').before(byId('lab-template').content.cloneNode(true));
-const months = [...model.months, '2026-12'];
-const gains = [...model.fitted, model.f];
+const months = model.months;
+const gains = model.fitted;
 months.forEach((month, i) => {
   if (gains[i] !== null) byId('month').add(new Option(month, i));
 });
@@ -66,13 +66,20 @@ function calculate() {
   byId('wv').textContent = weekly + ' 次';
   byId('gain').textContent = gain.toFixed(2) + ' 便士';
   byId('saving').textContent = '£' + annual.toFixed(2);
-  byId('units').textContent = Math.round(100 * rate * Math.min(1, Math.max(0, annual / price))) + ' 套';
+  const units = Math.round(model.reach * rate / 100 * Math.min(1, annual / price));
+  byId('units').textContent = units + ' 套';
+  byId('years').textContent = (price / annual).toFixed(2) + ' 年';
+  byId('penetration').textContent = (100 * units / model.pool).toFixed(3) + '%';
+  const target = Number(byId('target').value);
+  byId('target-pct').textContent = target.toFixed(2) + '%';
+  byId('target-count').textContent = '按估算的 ' + model.pool.toLocaleString('en-GB') +
+    ' 户潜在家庭计算，达到这个比例需要售出约 ' + Math.round(target * model.pool / 100) + ' 套。';
   Array.from(byId('presets').children).forEach((button, i) => {
-    const [, p, r, w] = model.sc[i];
+    const {price:p, rate:r, weekly:w} = model.sc[i];
     button.setAttribute('aria-pressed', price === p && rate === r && weekly === w);
   });
 }
-for (const [name, price, rate, weekly] of model.sc) {
+for (const {name, price, rate, weekly} of model.sc) {
   const button = document.createElement('button');
   button.textContent = name;
   button.onclick = () => {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>伦敦家庭洗衣电费与时段提示器需求分析</title>
-<link rel="stylesheet" href="src/site.css">
+<link rel="stylesheet" href="src/site.css?v=20261230">
 </head><body>
 <main id="top">
 <header class="article-head">
@@ -23,13 +23,19 @@
 <div id="daily" aria-live="polite"></div>
 <small>点日期可查看这两小时的起止时间，以及比傍晚洗省下的电费。</small></figure></details>
 <div class="story">{{chapters}}</div>
-<template id="lab-template"><section id="lab" class="lab"><h2>定价与销量估算</h2><p>按每月有一万户目标家庭看到商品来算。调低磁贴售价，或增加每周能改时间的洗衣次数，看看一个月能卖出多少套。</p>
+<template id="lab-template"><section id="lab" class="lab"><h2>定价与销量估算</h2><p>假设每月有一万户目标家庭看到商品。年化节省按所选月份的预测值折算 52 周。若一年省下的钱只够支付一半售价，预计购买比例就取意向上限的一半。</p>
 <div class="tools"><div class="controls"><label>预测月份 <select id="month"></select></label><div id="presets" aria-label="情景预设"></div>
 <label>磁贴售价 <output id="pv"></output><input id="price" type="range" min="5" max="35" value="15"></label>
 <label>购买意向上限 <output id="rv"></output><input id="rate" type="range" min=".5" max="5" step=".5" value="2"></label>
 <label>每周可挪动的洗衣次数 <output id="wv"></output><input id="week" type="range" min="1" max="7" value="2"></label></div>
-<div class="receipt" aria-live="polite"><b>估算结果</b><dl><dt>每次洗衣预计省下</dt><dd id="gain"></dd><dt>每户一年省下</dt><dd id="saving"></dd></dl><small>预期销量</small><strong id="units"></strong></div></div></section></template></main>
+<div class="receipt" aria-live="polite"><b>估算结果</b><dl><dt>每次洗衣预计省下</dt><dd id="gain"></dd><dt>每户年化节省</dt><dd id="saving"></dd>
+<dt>静态回收期</dt><dd id="years"></dd>
+<dt>首月市场渗透率</dt><dd id="penetration"></dd></dl><small>预期销量</small><strong id="units"></strong></div></div>
+<small>回收期按售价除以年化节省计算。月销量采用情景假设，按每户一套取整。</small>
+<details><summary>按目标市场渗透率反推销量</summary>
+<label>首月渗透率 <input type="range" min="0.05" max="1" step="0.05" value="0.25" id="target"> <output id="target-pct"></output></label>
+<p id="target-count"></p></details></section></template></main>
 <footer><a href="#top">返回页首</a></footer>
 <script type="application/json" id="model-data">{{model}}</script>
 <script type="application/json" id="calendar-data">{{days}}</script>
-<script src="src/site.js"></script></body></html>
+<script src="src/site.js?v=20261230"></script></body></html>
