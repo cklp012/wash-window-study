@@ -4,7 +4,6 @@ import pandas as pd
 import matplotlib.pyplot as plt
 os.chdir(Path(__file__).resolve().parents[1])
 d=pd.read_csv('data/daily.csv')
-# Half of trial recruits already wash at noon. The remaining half wash at 18:00.
 d['gain']=d.gap_p-.5*d.noon_gap_p
 areas=d.groupby('area')[['evening_p','best_p','gap_p','gain']].mean()
 areas.to_csv('data/regions.csv')
@@ -41,4 +40,3 @@ fig.tight_layout()
 fig.savefig('figures/history.png',dpi=170)
 result=dict(f=forecast,choice=choice,train=train.to_dict(),test=test.to_dict(),sc=sc,areas=areas.round(3).to_dict('index'),months=list(m.index),history=m.gain.tolist(),fitted=[None if pd.isna(v) else v for v in m[choice]],evening=d[d.area=='C'].gap_p.mean(),noon=(d[d.area=='C'].gap_p-d[d.area=='C'].noon_gap_p).mean())
 Path('data/model.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
-print(sc,areas,train,test,forecast)

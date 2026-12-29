@@ -1,4 +1,4 @@
-"""Typeset the course report from the shared model outputs."""
+from datetime import datetime, timezone
 import csv
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH as Align
@@ -13,6 +13,8 @@ def write_report(r, sources, path):
     doc.core_properties.title = '英国动态电价下家用洗衣时段提示器的市场需求分析'
     doc.core_properties.subject = '以伦敦家庭为例'
     doc.core_properties.author = '大数据分析课程项目一'
+    doc.core_properties.comments = ''
+    doc.core_properties.created = doc.core_properties.modified = datetime.now(timezone.utc)
     section = doc.sections[0]
     section.page_width, section.page_height = Cm(21), Cm(29.7)
     section.left_margin = section.right_margin = Cm(2.6)
@@ -70,7 +72,6 @@ def write_report(r, sources, path):
         line(title, center=True, bold=True).paragraph_format.keep_with_next = True
         grid = doc.add_table(rows=0,cols=len(header))
         grid.autofit = False
-        # Define the outer rules on the whole table, so column joins stay closed.
         borders = OxmlElement('w:tblBorders')
         for side in ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']:
             rule = OxmlElement('w:' + side)

@@ -1,8 +1,8 @@
-"""Fetch public tariff intervals and reduce them to daily scheduling outcomes."""
 from pathlib import Path
-import os,requests,pandas as pd,numpy as np,json
+import os
+import pandas as pd
+import requests
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
 root=Path(__file__).resolve().parents[1]
 os.chdir(root)
 product='AGILE-24-10-01'
@@ -31,11 +31,10 @@ def collect(code):
         cost=prices.rolling(4).mean().dropna()*.6
         best=cost.idxmin()-3
         records.append([day,code,len(g),best/2,cost[39],cost.min(),cost[39]-cost.min(),cost[39]-cost[27]])
-    return records,len(rows)
+    return records
 def main():
     with ThreadPoolExecutor(3) as pool: batches=list(pool.map(collect,areas))
-    df=pd.DataFrame(sum([x[0] for x in batches],[]),columns=['day','area','slots','best_hour','evening_p','best_p','gap_p','noon_gap_p'])
+    df=pd.DataFrame([row for batch in batches for row in batch],columns=['day','area','slots','best_hour','evening_p','best_p','gap_p','noon_gap_p'])
+    assert df.groupby('area').size().reindex(areas).eq(699).all()
     df.to_csv('data/daily.csv',index=False)
-    print([(len(a),b) for a,b in batches])
-    assert df.groupby('area').size().eq(699).all()
 if __name__=='__main__': main()

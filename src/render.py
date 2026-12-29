@@ -1,14 +1,13 @@
 from pathlib import Path
-import os,json,csv,html,base64
-from docx import Document
-from docx.shared import Pt,Cm,RGBColor
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
-from docx.opc.constants import RELATIONSHIP_TYPE as RT
+import csv
+import html
+import json
+import os
+import sys
+
 os.chdir(Path(__file__).resolve().parents[1])
 R=json.loads(Path('data/model.json').read_text('utf8'))
 sources=list(csv.DictReader(open('raw/sources.csv',encoding='utf-8-sig')))
-import sys
 if '--web-only' not in sys.argv:
     from report import write_report
     write_report(R, sources, 'report/洗衣时段与出海需求.docx')
@@ -16,7 +15,6 @@ with open('data/daily.csv', encoding='utf-8-sig', newline='') as source:
     days = [[r['day'], float(r['best_hour']), float(r['gap_p'])]
             for r in csv.DictReader(source) if r['area'] == 'C']
 
-# The web edition is a short presentation; the full argument stays in the report.
 def web_section(index, title, body):
     return f'<section id="s{index}"><h2>{title}</h2>{body}</section>'
 
@@ -54,5 +52,5 @@ web = [
         '<p>电价来自 Octopus Energy，家庭与消费资料来自 ONS 和 Ofgem。数据核查时间为 2026 年 12 月 29 日。</p>'
         + '<details><summary>查看 13 项资料与原始链接</summary>' + references + '</details>'),
 ]
-page=Path('src/layout.html').read_text('utf8').replace('<!--CHAPTERS-->',''.join(web)).replace('/*MODEL*/',json.dumps(R,ensure_ascii=False))
-Path('index.html').write_text(page.replace('/*DAYS*/',json.dumps(days)),encoding='utf8')
+page=Path('src/layout.html').read_text('utf8').replace('{{chapters}}',''.join(web)).replace('{{model}}',json.dumps(R,ensure_ascii=False))
+Path('index.html').write_text(page.replace('{{days}}',json.dumps(days)),encoding='utf8')
