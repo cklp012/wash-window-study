@@ -40,8 +40,6 @@ def write_report(r, sources, path):
         st.paragraph_format.space_before = Pt(9)
         st.paragraph_format.space_after = Pt(5)
     section.different_first_page_header_footer = True
-    h = section.header.paragraphs[0]
-    font(h.add_run('大数据分析课程项目一　　英国动态电价与家庭用电'), 9)
     footer = section.footer.paragraphs[0]
     footer.alignment = Align.CENTER
     field = OxmlElement('w:fldSimple')
@@ -111,7 +109,7 @@ def write_report(r, sources, path):
     title.paragraph_format.space_before = Pt(76)
     line('——以伦敦家庭为例', 15, True)
     for i,(label,value) in enumerate([('课程名称','大数据分析'),('姓　　名','____________________'),
-                                     ('学　　号','____________________'),('提交日期','2026 年 12 月 30 日')]):
+                                     ('学　　号','____________________'),('提交日期','2026 年 12 月 31 日')]):
         info = line(label+'　　 '+value, 14)
         info.paragraph_format.left_indent = Cm(3.9)
         info.paragraph_format.space_before = Pt(92 if i==0 else 9)
@@ -204,19 +202,46 @@ def write_report(r, sources, path):
     heading('7.3　市场进入建议',2)
     body('先面向多人共用洗衣机且晚间用电较多的家庭试销。按三个价格随机展示购买页面，以实际付款户数除以看到该价格的家庭数。若磁贴相对手机能增加错峰次数，且扣除制造、渠道、配送和退货费用后仍有利润，再按实付订单追加生产。')
 
+    new('8　数据许可与获取说明')
+    body('2026 年 12 月 29 日，通过 Octopus Energy 公开接口分页读取 A、C、H 三区的含税电价。采集程序按英国当地时间排列报价，将 2025 年 1 月至 2026 年 11 月的记录汇总为 2,097 条逐日数据。各项资料的访问日期列在文末。')
+    table('表 7　数据范围、获取方式与许可',['文献','资料范围与获取方式','许可与引用方式'],[
+        ['[1–3]','查阅国际能源署专题和 Google 文章，比较 2021—2022 年能源事件与搜索变化。','版权归原作者或发布机构，概述事件并引用公开比例。'],
+        ['[4,14]','查阅 2018 年套餐推出时间。按供电区调用 Agile 费率接口，逐页读取报价。','网站与应用内容归 Octopus 所有。未见原始报价转载授权，提供采集脚本和派生数据。'],
+        ['[5,6,12]','下载 Nomis 的 2021 年普查表，查阅人口密度公报及 2023 年收入表。','英国国家统计局（ONS）数据按 OGL v3.0 署名使用。'],
+        ['[7,13]','查阅 2025 年调查摘要及 2026 年 3 月结算征求意见稿第 2.55 段。','Ofgem 的政府版权资料适用 OGL，第三方材料除外。'],
+        ['[8–11]','记录访问日的商店标价、评分及订阅条件，查阅 2023 年电子纸原型。','版权归各权利人，摘录产品参数，概括评论要点。'],
+        ['[15]','查阅 2025 年 6 月调查报告图 2.3、图 2.10 及第 38 页。','© Ipsos 2025。注明出处并引用统计值。']],
+        '注：OGL 为英国开放政府许可（Open Government Licence）。各项条款与原始网址见 raw/sources.csv。',[2,7.6,6.1])
+    heading('9　AI 使用与过程留痕说明')
+    body('本研究使用生成式 AI 协助筛选选题、查找资料、编写采集和分析程序、制作网页及起草报告。研究方向确定后，重点核对了调查比例的分母和预测方法的选择。例如，调查中 54% 对应全体受访者，估算目标家庭时采用的是洗衣机使用者中符合高峰使用和错峰意愿条件的 40%。')
+    body('《Prompt 使用记录》保留检索词和分阶段指令。《研究过程记录》列出算例及文件清单。src/collect.py 采集报价，src/model.py 从 data/daily.csv 计算预测值。运行 src/verify.py 可对照 data/checksums.csv 核验 13 份数据的 SHA-256，并复算预测误差和各情景销量。')
+
     new('参考文献与数据来源')
-    line('文献访问日期：2026 年 12 月 29 日',10)
     for item in sources:
         p=doc.add_paragraph()
         p.paragraph_format.line_spacing=Pt(12)
         p.paragraph_format.space_after=Pt(4)
         p.paragraph_format.left_indent=Cm(.8)
         p.paragraph_format.first_line_indent=Cm(-.8)
-        font(p.add_run('['+item['编号']+']  '+item['题名']+'\n'),10)
+        sep = chr(10) if item['编号'] in ('7','13','15') else '  '
+        font(p.add_run('['+item['编号']+']  '+item['题名']+sep+'[访问日期 '+item['采集日期']+']'+'\n'),10)
         link=OxmlElement('w:hyperlink')
         link.set(qn('r:id'),doc.part.relate_to(item['网址'],RT.HYPERLINK,is_external=True))
         run=p.add_run(item['网址'])
         font(run,9)
         link.append(run._r)
         p._p.append(link)
+    p=doc.add_paragraph()
+    p.paragraph_format.space_before=Pt(7)
+    font(p.add_run('许可及条款（2026-12-31 核对）　'),9.5,bold=True)
+    for title,url in [('OGL v3.0',sources[4]['许可或版权依据']),('Ofgem 版权说明',sources[6]['许可或版权依据']),
+                      ('Agile 接口说明',sources[3]['许可或版权依据'].split(' | ')[0]),('Octopus 网站条款',sources[13]['许可或版权依据'])]:
+        link=OxmlElement('w:hyperlink')
+        link.set(qn('r:id'),doc.part.relate_to(url,RT.HYPERLINK,is_external=True))
+        run=p.add_run(title)
+        font(run,9.5)
+        run.underline=True
+        link.append(run._r)
+        p._p.append(link)
+        p.add_run('　')
     doc.save(path)

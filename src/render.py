@@ -10,6 +10,7 @@ R=json.loads(Path('data/model.json').read_text('utf8'))
 sources=list(csv.DictReader(open('raw/sources.csv',encoding='utf-8-sig')))
 if '--web-only' not in sys.argv:
     from report import write_report
+    Path('report').mkdir(exist_ok=True)
     write_report(R, sources, 'report/洗衣时段与出海需求.docx')
 with open('data/daily.csv', encoding='utf-8-sig', newline='') as source:
     days = [[r['day'], float(r['best_hour']), float(r['gap_p'])]
@@ -59,7 +60,7 @@ web = [
         + '<p>国内厂家可先在同一社区记录两周洗衣习惯，再分组试用手机提醒和磁贴四周。比较实际错峰次数、节省额和按标价付款的比例，再根据每套配送成本决定下一批产量。</p>'),
     web_section(5, '资料来源',
         '<details><summary>查看文献与数据链接</summary>' + references
-        + '<a href="raw/sources.csv">来源清单与使用说明（CSV）</a></details>'),
+        + '<a href="raw/sources.csv">来源清单与使用说明（CSV）</a><br><a href="研究过程记录.pdf">研究过程记录（PDF）</a>　<a href="data/checksums.csv">数据文件校验清单（CSV）</a></details>'),
 ]
 page=Path('src/layout.html').read_text('utf8').replace('{{chapters}}',''.join(web)).replace('{{model}}',json.dumps(R,ensure_ascii=False))
 Path('index.html').write_text(page.replace('{{days}}',json.dumps(days)),encoding='utf8')
